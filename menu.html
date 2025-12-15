@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - RestoKo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: #1a1a1a !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35 !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: white !important;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: #ff6b35 !important;
+        }
+        
+        .navbar-nav .nav-link.active {
+            color: #ff6b35 !important;
+            border-bottom: 2px solid #ff6b35;
+        }
+        
+        .menu-hero {
+            background: linear-gradient(135deg, #ff6b35 0%, #e55a24 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .menu-hero h1 {
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .menu-hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+        }
+        
+        .menu-filters {
+            padding: 30px 20px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+        
+        .filter-btn {
+            background-color: white;
+            color: #1a1a1a;
+            border: 2px solid #ddd;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover {
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+        
+        .filter-btn.active {
+            background-color: #ff6b35;
+            color: white;
+            border-color: #ff6b35;
+        }
+        
+        .menu-section {
+            padding: 40px 20px;
+        }
+        
+        .category-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ff6b35;
+            display: inline-block;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .menu-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+        
+        .menu-item-content {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .menu-item-image {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .menu-item-details {
+            flex-grow: 1;
+        }
+        
+        .menu-item-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 8px;
+        }
+        
+        .menu-item-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+        
+        .menu-item-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+        
+        .menu-item-btn {
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .menu-item-btn:hover {
+            background-color: #e55a24;
+            transform: scale(1.05);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-grid-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-grid-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+        
+        .menu-grid-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-grid-card-body {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-grid-card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 8px;
+        }
+        
+        .menu-grid-card-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 12px;
+            flex-grow: 1;
+        }
+        
+        .menu-grid-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .badge-vegetarian {
+            background-color: #28a745;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        
+        .badge-spicy {
+            background-color: #dc3545;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 576px) {
+            .menu-item-content {
+                flex-direction: column;
+            }
+            
+            .menu-item-image {
+                width: 100%;
+                height: 150px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">RestoKo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html" title="Orders"><i class="fas fa-shopping-cart"></i></a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Log In</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Hero -->
+    <section class="menu-hero">
+        <div class="container">
+            <h1>Our Menu</h1>
+            <p>Discover our exquisite selection of Filipino and international cuisine</p>
+        </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section class="menu-filters">
+        <div class="container">
+            <button class="filter-btn active" onclick="filterMenu('all')">All Items</button>
+            <button class="filter-btn" onclick="filterMenu('main')">Main Courses</button>
+            <button class="filter-btn" onclick="filterMenu('appetizer')">Appetizers</button>
+            <button class="filter-btn" onclick="filterMenu('dessert')">Desserts</button>
+            <button class="filter-btn" onclick="filterMenu('beverage')">Beverages</button>
+        </div>
+    </section>
+
+    <!-- Main Menu -->
+    <section class="menu-section">
+        <div class="container">
+            <!-- Main Courses -->
+            <h2 class="category-title" data-category="main">Main Courses</h2>
+            <div class="menu-grid" id="mainGrid">
+                <div class="menu-grid-card" data-category="main">
+                    <img src="C:\Users\HP 450 G5\Downloads\Seafood-Paella-Recipe.jpg" alt="Seafood Paella">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Seafood Paella</h5>
+                        <p class="menu-grid-card-text">Made with Calasparra rice, tiger shrimp, squid, littleneck clams, and mussels with garlic and parsley paste and saffron.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱825</span>
+                            <button class="menu-item-btn" onclick="addToCart('Seafood Paella', 825)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="main">
+                    <img src="C:\Users\HP 450 G5\Downloads\bagnet-kare-kare-500x375.jpg" alt="Bagnet Kare-Kare">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Bagnet Kare-Kare</h5>
+                        <p class="menu-grid-card-text">Crispy bagnet with creamy peanut sauce, complemented by fresh cabbage, eggplant, and beans.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱250</span>
+                            <button class="menu-item-btn" onclick="addToCart('Bagnet Kare-Kare', 250)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="main">
+                    <img src="C:\Users\HP 450 G5\Downloads\chicken-adobo-feature-image.jpg" alt="Adobo Chicken">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Chicken Adobo</h5>
+                        <p class="menu-grid-card-text">Tender chicken braised in a savory vinegar and soy-based sauce with garlic and bay leaves.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱280</span>
+                            <button class="menu-item-btn" onclick="addToCart('Chicken Adobo', 280)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="main">
+                    <img src="C:\Users\HP 450 G5\Downloads\hq720.jpg" alt="Grilled Fish">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Grilled Tilapia</h5>
+                        <p class="menu-grid-card-text">Fresh whole tilapia grilled to perfection, served with lemon and local spices.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱350</span>
+                            <button class="menu-item-btn" onclick="addToCart('Grilled Tilapia', 350)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="main">
+                    <img src="C:\Users\HP 450 G5\Downloads\boneless-crispy-pata-9-500x360.jpg" alt="Crispy Pata">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Crispy Pata</h5>
+                        <p class="menu-grid-card-text">Deep-fried pork leg until skin is crackling crispy, served with spiced vinegar dip.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱380</span>
+                            <button class="menu-item-btn" onclick="addToCart('Crispy Pata', 380)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="main">
+                    <img src="C:\Users\HP 450 G5\Downloads\pork sinigang na baboy.jpg" alt="Sinigang">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Sinigang na Baboy</h5>
+                        <p class="menu-grid-card-text">Savory pork stew cooked with tamarind, radish, squash, and long beans in a tangy broth.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱320</span>
+                            <button class="menu-item-btn" onclick="addToCart('Sinigang na Baboy', 320)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appetizers -->
+            <h2 class="category-title" data-category="appetizer">Appetizers</h2>
+            <div class="menu-grid" id="appetizerGrid">
+                <div class="menu-grid-card" data-category="appetizer">
+                    <img src="C:\Users\HP 450 G5\Downloads\Lumpia-blog-2-500x375.jpg" alt="Lumpia">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Crispy Lumpia</h5>
+                        <p class="menu-grid-card-text">Golden-fried spring rolls with pork, vegetables, and served with sweet chili sauce.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱150</span>
+                            <button class="menu-item-btn" onclick="addToCart('Crispy Lumpia', 150)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="appetizer">
+                    <img src="C:\Users\HP 450 G5\Downloads\images.jpg" alt="Tokwa't Baboy">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Tokwa't Baboy</h5>
+                        <p class="menu-grid-card-text">Fried tofu and pork liver served in a savory soy and vinegar sauce.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱140</span>
+                            <button class="menu-item-btn" onclick="addToCart('Tokwa\'t Baboy', 140)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="appetizer">
+                    <img src="C:\Users\HP 450 G5\Downloads\1709_Calamares_640-1.jpg" alt="Calamares">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Calamares</h5>
+                        <p class="menu-grid-card-text">Tender squid rings, breaded and fried until golden, served with lemon aioli.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱175</span>
+                            <button class="menu-item-btn" onclick="addToCart('Calamares', 175)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="appetizer">
+                    <img src="C:\Users\HP 450 G5\Downloads\pork-and-shrimp-siomai-with-chili-oil.jpg" alt="Siomai">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Siomai (6 pcs)</h5>
+                        <p class="menu-grid-card-text">Steamed pork and shrimp dumplings, served with spicy soy dipping sauce.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱120</span>
+                            <button class="menu-item-btn" onclick="addToCart('Siomai', 120)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="appetizer">
+                    <img src="C:\Users\HP 450 G5\Downloads\kwek-kwek-sq.jpg" alt="Kwek-Kwek">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Kwek-Kwek (10 pcs)</h5>
+                        <p class="menu-grid-card-text">Quail eggs coated in orange batter and deep-fried, served with sweet and spicy sauce.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱95</span>
+                            <button class="menu-item-btn" onclick="addToCart('Kwek-Kwek', 95)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="appetizer">
+                    <img src="C:\Users\HP 450 G5\Downloads\201309-xl-chicken-crisps-2000-a9daf3651bb140149a8e6bacf44f5405.jpg" alt="Chicken Skin">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Crispy Chicken Skin</h5>
+                        <p class="menu-grid-card-text">Golden-fried chicken skin, perfectly seasoned and served as a savory snack.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱85</span>
+                            <button class="menu-item-btn" onclick="addToCart('Crispy Chicken Skin', 85)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desserts -->
+            <h2 class="category-title" data-category="dessert">Desserts</h2>
+            <div class="menu-grid" id="dessertGrid">
+                <div class="menu-grid-card" data-category="dessert">
+                    <img src="C:\Users\HP 450 G5\Downloads\83fdaeeb4e35f37d7f2e87a5b00760ce.jpg" alt="Overload Halo-Halo">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Overload Halo-Halo</h5>
+                        <p class="menu-grid-card-text">Vibrant mix of shaved ice, sweet fruits, beans, leche flan, topped with ice cream.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱126</span>
+                            <button class="menu-item-btn" onclick="addToCart('Overload Halo-Halo', 126)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="dessert">
+                    <img src="C:\Users\HP 450 G5\Downloads\ube-cheesecake-mfs-2x1-108-3d06ba12ce054be78bde955263df971e.jpg" alt="Ube Cheesecake">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Ube Cheesecake</h5>
+                        <p class="menu-grid-card-text">Creamy cheesecake with purple yam filling, served with graham cracker crust.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱145</span>
+                            <button class="menu-item-btn" onclick="addToCart('Ube Cheesecake', 145)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="dessert">
+                    <img src="C:\Users\HP 450 G5\Downloads\filipino-leche-flan-recipe-3030303-14-5b3fcf0e46e0fb0037948091.jpg" alt="Leche Flan">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Leche Flan</h5>
+                        <p class="menu-grid-card-text">Silky custard tart with caramelized sugar top, a Filipino dessert classic.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱95</span>
+                            <button class="menu-item-btn" onclick="addToCart('Leche Flan', 95)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="dessert">
+                    <img src="C:\Users\HP 450 G5\Downloads\Simply-Recipes-Mango-Float-LEAD-5-def4352d032943b58aa349c46f275483.jpg" alt="Mango Float">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Mango Float</h5>
+                        <p class="menu-grid-card-text">Refreshing dessert with fresh mango, condensed milk, and graham crackers.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱110</span>
+                            <button class="menu-item-btn" onclick="addToCart('Mango Float', 110)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="dessert">
+                    <img src="C:\Users\HP 450 G5\Downloads\recipe-for-biko.jpg" alt="Biko">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Biko</h5>
+                        <p class="menu-grid-card-text">Sticky rice cake topped with latik (toasted coconut curds), sweet and comforting.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱75</span>
+                            <button class="menu-item-btn" onclick="addToCart('Biko', 75)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="dessert">
+                    <img src="C:\Users\HP 450 G5\Downloads\IMG_8145_Chocolate-Mousse-for-Beginners-4x3-cropped-757ae43035ff48cc8bc9ccffbd6cf3b7.jpg" alt="Chocolate Mousse">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Chocolate Mousse</h5>
+                        <p class="menu-grid-card-text">Rich and airy chocolate mousse, topped with chocolate shavings and whipped cream.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱120</span>
+                            <button class="menu-item-btn" onclick="addToCart('Chocolate Mousse', 120)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beverages -->
+            <h2 class="category-title" data-category="beverage">Beverages</h2>
+            <div class="menu-grid" id="beverageGrid">
+                <div class="menu-grid-card" data-category="beverage">
+                    <img src="C:\Users\HP 450 G5\Downloads\Mango-Shake-Thumbnail.jpg" alt="Mango Shake">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Mango Shake</h5>
+                        <p class="menu-grid-card-text">Creamy blended mango with condensed milk, a tropical refreshment.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱80</span>
+                            <button class="menu-item-btn" onclick="addToCart('Mango Shake', 80)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="beverage">
+                    <img src="C:\Users\HP 450 G5\Downloads\jun20_vietnamese-iced-coffee-161761-1.jpg" alt="Iced Coffee">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Iced Coffee</h5>
+                        <p class="menu-grid-card-text">Rich espresso served over ice with condensed milk.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱65</span>
+                            <button class="menu-item-btn" onclick="addToCart('Iced Coffee', 65)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="beverage">
+                    <img src="C:\Users\HP 450 G5\Downloads\u3317447599_httpss.mj_.runV8kKiRcBs0M_A_refreshing_glass_of_go_4cdd9374-f9a2-40c9-83ee-e4d867f93188_1-1.jpg" alt="Calamansi Juice">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Fresh Calamansi Juice</h5>
+                        <p class="menu-grid-card-text">Freshly squeezed calamansi juice, zesty and refreshing.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱35</span>
+                            <button class="menu-item-btn" onclick="addToCart('Calamansi Juice', 35)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="beverage">
+                    <img src="C:\Users\HP 450 G5\Downloads\IMG_3367-iced-tea.jpg" alt="Iced Tea">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Iced Tea</h5>
+                        <p class="menu-grid-card-text">Refreshing chilled tea with lemon and sugar.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱35</span>
+                            <button class="menu-item-btn" onclick="addToCart('Iced Tea', 35)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="beverage">
+                    <img src="C:\Users\HP 450 G5\Downloads\IMG_4363-Full-Size-scaled.jpg" alt="Piña Colada">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Piña Colada</h5>
+                        <p class="menu-grid-card-text">Tropical blend of pineapple juice and coconut cream.</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱95</span>
+                            <button class="menu-item-btn" onclick="addToCart('Piña Colada', 95)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-grid-card" data-category="beverage">
+                    <img src="C:\Users\HP 450 G5\Downloads\soft-drink.jpg" alt="Softdrink">
+                    <div class="menu-grid-card-body">
+                        <h5 class="menu-grid-card-title">Softdrink</h5>
+                        <p class="menu-grid-card-text">Choice of Coke, Sprite, or Royal Ice Cream (12 oz)</p>
+                        <div class="menu-grid-card-footer">
+                            <span class="menu-item-price">₱40</span>
+                            <button class="menu-item-btn" onclick="addToCart('Softdrink', 40)">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Filter menu items
+        function filterMenu(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide items based on category
+            const items = document.querySelectorAll('[data-category]');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Hide category titles if no items are shown
+            document.querySelectorAll('.category-title').forEach(title => {
+                const titleCategory = title.getAttribute('data-category');
+                const hasVisibleItems = Array.from(document.querySelectorAll(`[data-category="${titleCategory}"]`))
+                    .some(item => item.style.display !== 'none');
+                title.style.display = hasVisibleItems ? 'block' : 'none';
+            });
+        }
+
+        // Add to cart functionality
+        function addToCart(itemName, price) {
+            alert(`Added ${itemName} (₱${price}) to your order!`);
+            // You can expand this to use actual cart functionality
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
